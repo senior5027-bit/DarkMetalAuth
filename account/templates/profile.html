@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <link rel="stylesheet" href="{% static 'profile.css' %}">
+</head>
+<body>
+
+{% if user.is_authenticated %}
+    <a class="logout-link" href="{% url 'logout' %}">خروج</a>
+{% endif %}
+
+<div class="profile-container">
+
+{% if request.GET.signup == 'success' %}
+    <h1><mark>ثبت‌نام شما با موفقیت انجام شد</mark></h1>
+{% endif %}
+
+<h2>پروفایل</h2>
+
+<p>نام کاربری: {{ user.username }}</p>
+<p>ایمیل: {{ user.email }}</p>
+
+{% if user.profile.shomare %}
+    <p>شماره تلفن: {{ user.profile.shomare }}</p>
+{% else %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">ذخیره شماره</button>
+    </form>
+{% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'signup.css' %}">
+
+<div class="signup-container">
+    <h2>Sign Up</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="errorlist">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit">ثبت‌نام</button>
+    </form>
+
+    
+    <p class="switch-link">
+        قبلاً ثبت‌نام کردید؟
+        <a href="{% url 'login' %}">ورود</a>
+    </p>
+</div>

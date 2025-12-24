@@ -1,0 +1,49 @@
+# محیط مجازی پایتون (Virtual Environment)
+venv/
+env/
+.venv/
+ENV/
+
+# فایل‌های پایتون کش‌شده
+__pycache__/
+*.py[cod]
+*$py.class
+
+# محیط‌های توسعه خاص (مثل PyCharm)
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# فایل‌های حساس و تنظیمات محلی
+*.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# فایل‌های لاگ و دیتابیس (SQLite)
+*.log
+*.sqlite3
+*.db
+
+# فایل‌های استاتیک جمع‌آوری‌شده Django (معمولاً در production ساخته می‌شن)
+staticfiles/
+
+# فایل‌های رسانه‌ای آپلودشده توسط کاربران (در production باید جداگانه مدیریت بشن)
+media/
+
+# فایل‌های سیستم عامل
+.DS_Store
+Thumbs.db
+
+# فایل‌های تولیدشده توسط پکیج‌منیجر پایتون
+*.egg
+*.egg-info/
+dist/
+build/
+pip-wheel-metadata/
+
+# فایل‌های کوکی و نشست (Session)
+*.session
+*.cache
